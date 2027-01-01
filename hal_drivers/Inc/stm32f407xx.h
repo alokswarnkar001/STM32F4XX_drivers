@@ -4,13 +4,13 @@
 #include <stdint.h>
 #include <stddef.h>
 
-//Base addresses of Different mem regions
+//Base addresses of Different mem regions (Reference: Memory mapping from DS(Pg:76))
 #define FLASH_BA     0x08000000U
 #define ROM_BA       0x1FFF0000U
 #define SRAM1_BA     0x20000000U
 #define SRAM2_BA     0x2001C000U
 
-//base addresses for Bus domains
+//base addresses for Bus domains (Reference: Memory mapping from DS(Pg:76))
 #define PERIPHERAL_BA 0x40000000U
 #define APB1_BA       PERIPHERAL_BA
 #define APB2_BA       0x40010000U
@@ -18,7 +18,7 @@
 #define AHB2_BA       0x50000000U
 #define AHB3_BA       0x60000000U
 
-//base Address for AHB1 Peripherals
+//base Address for AHB1 Peripherals (Reference Memory map Sec 2.3 from RM(Pg: 64))
 #define GPIOA_BA    (AHB1_BA + 0x0000U)
 #define GPIOB_BA    (AHB1_BA + 0x0400U)
 #define GPIOC_BA    (AHB1_BA + 0x0800U)
@@ -32,7 +32,7 @@
 #define GPIOK_BA    (AHB1_BA + 0x2800U)
 #define RCC_BA      (AHB1_BA + 0x3800U)
 
-//base Address for APB1 Peripherals
+//base Address for APB1 Peripherals (Reference Memory map Sec 2.4 from RM(Pg: 65))
 #define SPI2_BA     (APB1_BA + 0x3800U)
 #define SPI3_BA     (APB1_BA + 0x3C00U)
 #define USART2_BA   (APB1_BA + 0x4400U)
@@ -45,7 +45,7 @@
 #define UART7_BA    (APB1_BA + 0x7800U)
 #define UART8_BA    (APB1_BA + 0x7C00U)
 
-//Base address for APB2 Peripherals
+//Base address for APB2 Peripherals (Reference Memory map Sec 2.5 from RM(Pg: 65))
 #define USART1_BA   (APB2_BA + 0x1000U)
 #define USART6_BA   (APB2_BA + 0x1400U)
 #define SPI1_BA     (APB2_BA + 0x3000U)
@@ -55,7 +55,7 @@
 #define SPI5_BA     (APB2_BA + 0x5000U)
 #define SPI6_BA     (APB2_BA + 0x5400U)
 
-//Base address for NVIC Peripheral
+//Base address for NVIC Peripheral (Reference Memory map Sec 2.6 from RM(Pg: 65))
 #define NVIC_ISER    (volatile uint32_t *)0xE000E100U
 #define NVIC_ICER    (volatile uint32_t *)0xE000E180U
 #define NVIC_ISPR    (volatile uint32_t *)0xE000E200U
@@ -64,6 +64,90 @@
 #define NVIC_IPR     (volatile uint32_t *)0xE000E400U   
 
 
+
+//IRQ Numbers (Reference: Vector table, Table 62 from RM(Pg: 374-377))
+#define WWDG_IRQNO                   0
+#define PVD_IRQNO                    1
+#define TAMP_STAMP_IRQNO             2
+#define RTC_WKUP_IRQNO               3
+#define FLASH_IRQNO                  4
+#define RCC_IRQNO                    5
+#define EXTI0_IRQNO                  6
+#define EXTI1_IRQNO                  7
+#define EXTI2_IRQNO                  8
+#define EXTI3_IRQNO                  9
+#define EXTI4_IRQNO                  10
+#define DMA1_STREAM0_IRQNO           11
+#define DMA1_STREAM1_IRQNO           12
+#define DMA1_STREAM2_IRQNO           13
+#define DMA1_STREAM3_IRQNO           14
+#define DMA1_STREAM4_IRQNO           15
+#define DMA1_STREAM5_IRQNO           16
+#define DMA1_STREAM6_IRQNO           17
+#define ADC_IRQNO                    18
+#define CAN1_TX_IRQNO                19
+#define CAN1_RX0_IRQNO               20
+#define CAN1_RX1_IRQNO               21
+#define CAN1_SCE_IRQNO               22
+#define EXTI9_5_IRQNO                23
+#define TIM1_BRK_TIM9_IRQNO          24
+#define TIM1_UP_TIM10_IRQNO          25
+#define TIM1_TRG_COM_TIM11_IRQNO     26
+#define TIM1_CC_IRQNO                27
+#define TIM2_IRQNO                   28
+#define TIM3_IRQNO                   29
+#define TIM4_IRQNO                   30
+#define I2C1_EV_IRQNO                31
+#define I2C1_ER_IRQNO                32
+#define I2C2_EV_IRQNO                33
+#define I2C2_ER_IRQNO                34
+#define SPI1_IRQNO                   35
+#define SPI2_IRQNO                   36
+#define USART1_IRQNO                 37
+#define USART2_IRQNO                 38
+#define USART3_IRQNO                 39
+#define EXTI15_10_IRQNO              40
+#define RTC_ALARM_IRQNO              41
+#define OTG_FS_WKUP_IRQNO            42
+#define TIM8_BRK_TIM12_IRQNO         43
+#define TIM8_UP_TIM13_IRQNO          44
+#define TIM8_TRG_COM_TIM14_IRQNO     45
+#define TIM8_CC_IRQNO                46
+#define DMA1_STREAM7_IRQNO           47
+#define FSMC_IRQNO                   48
+#define SDIO_IRQNO                   49
+#define TIM5_IRQNO                   50
+#define SPI3_IRQNO                   51
+#define UART4_IRQNO                  52
+#define UART5_IRQNO                  53
+#define TIM6_DAC_IRQNO               54
+#define TIM7_IRQNO                   55
+#define DMA2_STREAM0_IRQNO           56
+#define DMA2_STREAM1_IRQNO           57
+#define DMA2_STREAM2_IRQNO           58
+#define DMA2_STREAM3_IRQNO           59
+#define DMA2_STREAM4_IRQNO           60
+#define ETH_IRQNO                    61
+#define ETH_WKUP_IRQNO               62
+#define CAN2_TX_IRQNO                63
+#define CAN2_RX0_IRQNO               64
+#define CAN2_RX1_IRQNO               65
+#define CAN2_SCE_IRQNO               66
+#define OTG_FS_IRQNO                 67
+#define DMA2_STREAM5_IRQNO           68
+#define DMA2_STREAM6_IRQNO           69
+#define DMA2_STREAM7_IRQNO           70
+#define USART6_IRQNO                 71
+#define I2C3_EV_IRQNO                72
+#define I2C3_ER_IRQNO                73
+#define OTG_HS_EP1_OUT_IRQNO         74
+#define OTG_HS_EP1_IN_IRQNO          75
+#define OTG_HS_WKUP_IRQNO            76
+#define OTG_HS_IRQNO                 77
+#define DCMI_IRQNO                   78
+#define CRYP_IRQNO                   79
+#define HASH_RNG_IRQNO               80
+#define FPU_IRQNO                    81
 
 /****************Peripheral Register Definitions****************/
 

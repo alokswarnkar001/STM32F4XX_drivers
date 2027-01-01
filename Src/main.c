@@ -18,9 +18,11 @@
 
 #include <stdint.h>
 #include "gpio_test.h"
+#include "spi_test.h"
 
 int main(void)
 {
-    gpio_tests();
+    //gpio_tests();
+    spi_tests();
 	for(;;);
 }

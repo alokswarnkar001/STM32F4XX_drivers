@@ -19,6 +19,12 @@ typedef struct
 typedef struct {
     SPI_Regdef_t *pSPIx;
     SPI_Config_t SPI_Config;
+    uint8_t *pTxBuff;
+    uint8_t *pRxBuff;
+    size_t TxLen;
+    size_t RxLen;
+    volatile uint8_t TxState;
+    volatile uint8_t RxState;
 }SPI_Handle_t;
 
 /* 
@@ -85,6 +91,22 @@ typedef enum {
     SPI_SSM_DI = 0,
     SPI_SSM_EN,
 }SPI_SSM_t;
+
+/*
+@SPI Comm Error
+*/
+typedef enum {
+    XFER_NO_ERROR = 0,
+    XFER_FAILED_NULL_BUFF,
+    XFER_FAILED_INVALID_DFF,
+}spi_err_t;
+
+/*
+@SPI Application States
+*/
+#define SPI_READY 0
+#define SPI_BUSY_IN_RX 1
+#define SPI_BUSY_IN_TX 2
 
 
 /******************************** SPI Register Fields Def ********************************/
@@ -218,13 +240,25 @@ void SPI_DeInit(SPI_Handle_t *pSPI_Handle);
 /*
     SPI Send and receive APIs
 */
-void SPI_SendData(SPI_Regdef_t *pSPIx, uint8_t *pTxBuff, size_t len);
-void SPI_RecvData(SPI_Regdef_t *pSPIx, uint8_t *pRxBuff, size_t len);
+spi_err_t SPI_SendData(SPI_Regdef_t *pSPIx, void *pTxBuff, size_t len);
+spi_err_t SPI_RecvData(SPI_Regdef_t *pSPIx, void *pRxBuff, size_t len);
 
 /*
     SPI IRQ Handling APIs
 */
-void SPI_IRQConfig(SPI_Handle_t *pSPI_Handle, uint8_t IRQNumber, uint8_t IRQPriority, uint8_t EnorDi);
+void SPI_IRQConfig(uint8_t IRQNumber, uint8_t IRQPriority, uint8_t EnorDi);
 void SPI_IRQHandling(SPI_Handle_t *pSPI_Handle);
+uint8_t SPI_SendDataIT(SPI_Handle_t *pSPI_Handle, uint8_t *pTxBuff, size_t len);
+uint8_t SPI_RecvDataIT(SPI_Handle_t *pSPI_Handle, uint8_t *pRxBuff, size_t len);
+
+/*
+    SPI Peripheral control API
+*/
+void SPI_PeripheralControl(SPI_Regdef_t *pSPIx, uint8_t EnorDi);
+
+/*
+    SPI Status APIs
+*/
+uint8_t SPI_IsBusy(SPI_Regdef_t *pSPIx);
 
 #endif //_SPI_DRIVER_H_

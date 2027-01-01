@@ -74,7 +74,7 @@ void GPIO_Init(GPIO_Handle_t *pGPIO_Handle) {
     //Configure Optype
     pGPIO->OTYPER |= (GPIO_Pincfg.GPIO_PinOPType << pin_no);
 
-    //Configure Alternate functionality
+    //Configure Alternate functionality (For AF mode, refer to Table 9: Alternate function mapping in DS)
     uint8_t afr_idx = pin_no / 8;
     uint8_t pin_offset = pin_no % 8;
     pGPIO->AFR[afr_idx] |= (GPIO_Pincfg.GPIO_PinAltFunMode << (pin_offset*4));
