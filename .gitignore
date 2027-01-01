@@ -2,3 +2,7 @@ build
 mx.scratch
 !.settings
 .claude/skills/stm32-regdef-updater/cache/
+
+# Editor and OS files
+.vscode/
+.DS_Store
